@@ -132,8 +132,11 @@ After opening a board in the KiCad GUI, press B once to refill zones.
 9. **Antenna end clearance.** On the 2, 4 and 8-Node boards the XIAOs' antenna ends sit 8 mm
    from the Timer's pin rows, and the module overhangs its pins by 1.6 mm, 11 mm up. Check a
    u.FL plug and its cable fit beside the Timer and its PoE module.
-10. **Antennas.** The spec leans towards one gate antenna and a splitter for multi-Node
-    builds; that is off these boards.
+10. **Antennas.** The Timers built so far fit no antenna: the XIAO's u.FL socket is empty and
+    the board is the pickup. So on these boards **where each XIAO sits and which way it faces
+    is the RF design**: Nodes mounted alike hear alike, Nodes turned or spaced apart do not.
+    The spec's other option, one gate antenna and a splitter for multi-Node builds, is off
+    these boards.
 11. **Socket height.** On the stick, a USB-C plug in the Timer module passes over the XIAO.
     That needs standard 8.5 mm sockets; low-profile sockets will not clear.
 12. **LCSC part numbers** in the schematic `LCSC` fields were filled in from memory. Confirm
