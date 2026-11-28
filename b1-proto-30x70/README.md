@@ -118,9 +118,11 @@ Check them against the built board.
 
 ![The case on its pipe clip, lid lifted](pictures/exploded.png)
 
-`case.scad` (OpenSCAD) is a screw-closed box with slide-on bases. **Drawn, not yet printed.**
-Its slide rail, pipe clip and strap saddle are taken from the first protoboard case, which
-was printed and fitted; everything about how this board sits in it is new.
+`case.scad` (OpenSCAD) is a screw-closed box with slide-on bases. **Printed and fitted on
+2026-11-28: Ryan reports it fits the built board well**, with the parameters below unchanged.
+Which lid and base were printed, and the individual points under "Measure before printing",
+are not recorded. Its slide rail, pipe clip and strap saddle are taken from the first
+protoboard case.
 
 | Part | What it does | How to print |
 |---|---|---|
@@ -193,9 +195,9 @@ Parameters at the top of `case.scad`.
 | `head` | 5 | Room beyond the PoE module, on the Timer's side: the wires there, and it keeps the jack off the floor at the Ethernet end |
 | `fit`, `slide_fit` | 0.25, 0.25 | Board to walls, and foot to base |
 
-Checked in the model only: the parts do not overlap each other, the mock electronics or the
-pipe, and there is solid post under each corner screw. Not checked: any fit against real
-parts, and these in particular.
+Checked in the model: the parts do not overlap each other, the mock electronics or the
+pipe, and there is solid post under each corner screw. The print fits the built board (see
+the top of this section), but none of these was looked at one by one.
 
 - **The two posts beside the Timer.** The corner holes at the `A` end are about 2.5 mm from
   the Timer board's edge, and with the board Node side up the posts under them stand beside
