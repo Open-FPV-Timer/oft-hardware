@@ -86,7 +86,7 @@ These are the Timer's default pins, so a freshly flashed Timer needs no setup.
 - The drawing joins each pair with a dotted line, which is not a route.
 - Nothing is wired to the pads on the back of the XIAO: SYNC is on D8, and the Timer restarts
   and updates the Node over the two data wires
-  ([oft-timer-rp2350](https://github.com/Open-FPV-Timer/oft-timer-rp2350)).
+  ([timers/rp2350](https://github.com/Open-FPV-Timer/oft/tree/main/timers/rp2350)).
 
 ## Things to keep reachable
 

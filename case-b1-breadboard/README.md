@@ -1,6 +1,6 @@
 # case-b1-breadboard: printable case for the breadboard build of B1
 
-A box for the first OFT test build ([HBOM](../../oft-spec/hbom-b1-single-pilot.md)): one
+A box for the first OFT test build ([HBOM](https://github.com/Open-FPV-Timer/oft/blob/main/spec/hbom-b1-single-pilot.md)): one
 solderless breadboard carrying the Waveshare RP2350-POE-ETH Timer (with its PoE module) and one
 Seeed XIAO ESP32-C5 Node, clipped to 1/2 in PVC pipe. Parametric OpenSCAD, one file:
 [`case.scad`](case.scad).

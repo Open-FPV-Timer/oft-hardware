@@ -1,7 +1,7 @@
 # oft-hardware: carrier boards for the Open FPV Timer
 
 KiCad 9 drafts of the boards that replace the jumper wires in the reference builds
-([oft-spec §9](../oft-spec/oft-spec.md)). One design in four sizes. All are first drafts made
+([oft-spec §9](https://github.com/Open-FPV-Timer/oft/blob/main/spec/oft-spec.md)). One design in four sizes. All are first drafts made
 before any hardware has been measured or powered, so treat every dimension as provisional.
 
 | Board | Nodes | Shape | Size | Layers |
@@ -33,7 +33,7 @@ be left empty.
 
 Slots are numbered left to right, top row first. The pins follow the layout: each row's UART
 pads are wired to the Timer pin row facing it, in the same left-to-right order, so nothing
-crosses. UART1 (GP4/GP5) is the pair `oft-timer-rp2350/src/board.rs` gives Node 1 by default; the
+crosses. UART1 (GP4/GP5) is the pair `timers/rp2350/src/board.rs` (in [oft](https://github.com/Open-FPV-Timer/oft)) gives Node 1 by default; the
 other slots' pins are set on the Timer's Advanced page.
 
 | Board | Slot: Timer TX / RX (to Node D7 / from Node D6) |
@@ -65,7 +65,7 @@ reaches its bootloader over the Node's own UART. The map is in `gen/carrier.py`.
 - **RP2350-POE-ETH** plugs into two 1x16 female sockets, component side up. The link resistors
   sit on the carrier under it or just beside its pin rows.
 - **XIAO ESP32-C5** is soldered flat by its castellated edge pads, and by nothing else: no
-  pad on its underside is used. SYNC is on D8 (GPIO8), the `oft-node-c5` default. The first
+  pad on its underside is used. SYNC is on D8 (GPIO8), the C5 Node firmware's default. The first
   draft soldered EN, MTMS (GPIO2, then the SYNC input) and BOOT through plated holes from the
   back of the carrier; those holes are gone.
 
