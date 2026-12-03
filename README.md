@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Open-FPV-Timer/oft/main/brand/logo-dark.svg"><img src="https://raw.githubusercontent.com/Open-FPV-Timer/oft/main/brand/logo-light.svg" alt="OFT" height="56"></picture>
+
 # oft-hardware: carrier boards for the Open FPV Timer
 
 KiCad 9 drafts of the boards that replace the jumper wires in the reference builds
