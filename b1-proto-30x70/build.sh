@@ -38,6 +38,7 @@ scad "$@" "${IMG[@]}" --camera=$C,60,0,35,360 -D 'base="flat"' -D 'lid_style="ca
 scad "$@" "${IMG[@]}" --camera=$C,120,0,215,360 -D 'base="strap"' -o "${OUT}/assembly-strap.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,90,0,90,280 --projection=o -D 'base="strap"' -o "${OUT}/end-far-strap.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,90,0,90,280 --projection=o -D 'base="flat"' -o "${OUT}/end-far-flat.png" case.scad
+scad "$@" "${IMG[@]}" --camera=40,15,18,65,0,115,300 -D 'base="built-in"' -o "${OUT}/far-end-usb.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,120,0,215,360 -D 'base="built-in"' -o "${OUT}/assembly-built-in.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,90,0,90,280 --projection=o -D 'base="built-in"' -o "${OUT}/end-far-built-in.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,180,0,0,360 --projection=o -D 'base="none"' -o "${OUT}/underside.png" case.scad

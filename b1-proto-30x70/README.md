@@ -162,8 +162,12 @@ The two lids, seen from underneath: countersunk, then socket cap.
   turned over from how it is drawn above: Node and antenna up, under the lid, with only the
   lid's plastic between the antenna and the gate; Timer down, towards the base. The corner
   screws go in from the Node's side.
-- **One opening, for the Ethernet jack.** To reach either USB-C port, take the lid off, undo
-  the four M2 screws and lift the board out.
+- **Two openings: the Ethernet jack, and the Timer's USB-C port** through the far end wall,
+  for the serial console (setting a fixed address, the host name) and a first install. The
+  port is 22 mm inside the case, so the opening is 13 x 8 mm to let the plug's whole body
+  through. The lid's far-end screw lug is short for the same reason: it stops above the
+  opening. To reach the Node's USB-C port, take the lid off, undo the four M2 screws and lift
+  the board out. **The opening is not printed or tried with a cable yet.**
 - **Nothing sticks out of the long sides.** The lid's screws are inside the two Ethernet-end
   corners and on the far end wall, so a base is exactly as wide as the case. The dovetail
   foot is set in from the sides for the same reason: the base's rails sit under the case's

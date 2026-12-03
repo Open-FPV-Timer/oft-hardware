@@ -5,7 +5,7 @@
 //               screw in each corner hole. It goes in NODE SIDE UP: the Node and its antenna
 //               are under the lid, which is the face that looks at the gate, and the Timer
 //               hangs below the board, towards the base and the pipe. One opening, for the
-//               Ethernet jack: the board comes out of the case to reach either USB-C port. The body's bottom edge is a dovetail foot, set in
+//               Ethernet jack, and one in the far end wall for a plug in the Timer's USB-C port (the Node's needs the board out). The body's bottom edge is a dovetail foot, set in
 //               from the sides, that the bases slide onto.
 //               Print as exported (floor down), no supports.
 //   lid         closes the box with three M3 screws: two into columns inside the Ethernet-end
@@ -75,6 +75,9 @@ post_clear = 0.3;        // a post beside the Timer stops this far short of the 
 m3_tap = 2.7;            // hole an M3 screw cuts its own thread into
 m3_free = 3.4;
 lug_d = 7.6;             // lug on the far end; wide enough to carry a sunk screw head
+screw_hole = 10;         // depth of the lid screw holes in the body: an M3 x 12 through the 3 mm lid goes 9 in
+usb_hole = [13, 8];      // opening in the far end wall for a plug in the Timer's USB-C port: width, height. The port is 22 mm inside, so the plug's whole body goes through
+usb_off = 1.6;           // centre of that port, off the Timer board's component face
 boss_d = 5.0;            // lid screw columns inside the Ethernet-end corners
 csk = [6.4, 1.5];        // countersunk M3: cone diameter at the top (head is 6.0 at most), depth (90 degrees)
 cap = [6.0, 3.2];        // socket cap M3: pocket diameter (head is 5.5), depth (head is 3.0)
@@ -149,7 +152,10 @@ boss_x = xa + wall + 2.6;            // lid screw columns inside the Ethernet-en
 boss_y = 1.5;
 lid_t = lid_style == "cap" ? cap[1] + seat_t : 3.0;   // height of the lid
 lug_xc = xb + 0.6;                   // lid screw lug outside the far end
-lug_z = dt + ch + 0.8;
+usb_zc = zbt - timer_gap - 1.6 - usb_off;   // centre of the Timer's USB-C port
+// Underside of the lug: only as long as its screw needs, and starting above the USB opening,
+// so its sloped underside still prints without support.
+lug_z = max(ztop - screw_hole - 1 - 4.6, usb_hole[0] > 0 ? usb_zc + usb_hole[1] / 2 : 0);
 clip_id = pipe_od + pipe_clear;
 zc = zb - (clip_gap + clip_wall + clip_id / 2);
 tie_x = [xs0 + 16, xb - 20];
@@ -260,7 +266,9 @@ module body() {
         for (y = [-yo - 1, board_w + fit - 1], i = [0 : 4])
             box([8 + i * 7, y, dt + ch + 1.5], [10 + i * 7, y + wall + 2, dt + ch + 12.5]);
         // lid screw holes
-        lid_screws(m3_tap, ztop - 14, 15);
+        lid_screws(m3_tap, ztop - screw_hole, screw_hole + 1);
+        // the Timer's USB-C port, through the far end wall and the tip of the lug above it
+        if (usb_hole[0] > 0) box([xb - wall - 1, cy - usb_hole[0] / 2, usb_zc - usb_hole[1] / 2], [xb + 10, cy + usb_hole[0] / 2, usb_zc + usb_hole[1] / 2]);
         if (!built_in) {
             // the Ethernet end's bottom edge, sloped to meet the base's stop
             along_y(-50, board_w + 50) polygon([[xa - 1, -1], [xj + dt + 1, -1], [xa - 1, xj + dt - xa + 1]]);
@@ -454,6 +462,7 @@ module electronics() {
     color("royalblue") box([-timer_over, cy - 10.5, zbt - timer_gap - 1.6], [timer_x1, cy + 10.5, zbt - timer_gap]);
     color("lightgray") box([xj, jack_yc - jack_w / 2, jack_lo], [xj + 21, jack_yc + jack_w / 2, jack_hi]);
     color("dimgray") box([xj + 22, cy - 10.5, zbt - stack_h], [timer_x1 - 8, cy + 10.5, zbt - 10]);
+    color("silver") box([timer_x1 - 7.3, cy - 4.5, usb_zc - 1.6], [timer_x1, cy + 4.5, usb_zc + 1.6]);   // the Timer's USB-C port
     // Node, above the board: pins in rows 2 and 8, columns R to X, component side up
     ncx = (colx(17) + colx(23)) / 2;
     ncy = (fy(2) + fy(8)) / 2;
