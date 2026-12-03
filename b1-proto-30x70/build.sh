@@ -14,6 +14,7 @@ IMG=(--imgsize=1600,1100 --colorscheme=Tomorrow --render)
 # name, then the settings that make it
 parts=(
     "body|part=\"body\""
+    "body-strap|part=\"body-strap\""
     "lid-countersunk|part=\"lid\";lid_style=\"countersunk\""
     "lid-socket-cap|part=\"lid\";lid_style=\"cap\""
     "base-flat|part=\"base-flat\""
@@ -37,10 +38,13 @@ scad "$@" "${IMG[@]}" --camera=$C,60,0,35,360 -D 'base="flat"' -D 'lid_style="ca
 scad "$@" "${IMG[@]}" --camera=$C,120,0,215,360 -D 'base="strap"' -o "${OUT}/assembly-strap.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,90,0,90,280 --projection=o -D 'base="strap"' -o "${OUT}/end-far-strap.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,90,0,90,280 --projection=o -D 'base="flat"' -o "${OUT}/end-far-flat.png" case.scad
+scad "$@" "${IMG[@]}" --camera=$C,120,0,215,360 -D 'base="built-in"' -o "${OUT}/assembly-built-in.png" case.scad
+scad "$@" "${IMG[@]}" --camera=$C,90,0,90,280 --projection=o -D 'base="built-in"' -o "${OUT}/end-far-built-in.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,180,0,0,360 --projection=o -D 'base="none"' -o "${OUT}/underside.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,90,0,270,280 --projection=o -o "${OUT}/end-ethernet.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,90,0,0,360 --projection=o -o "${OUT}/side.png" case.scad
 scad "$@" "${IMG[@]}" --camera=$C,0,0,0,360 --projection=o -D show_lid=false -D 'base="none"' -o "${OUT}/top-open.png" case.scad
+scad "$@" "${IMG[@]}" --camera=$C,0,0,0,300 --projection=o -D 'base="none"' -o "${OUT}/top-lid.png" case.scad
 
 # interference checks: each pair must share less than 0.5 mm3
 checks=(
@@ -48,6 +52,8 @@ checks=(
     "body-lid-socket-cap|check_n=0;lid_style=\"cap\""
     "case-electronics-socket-cap|check_n=1;lid_style=\"cap\""
     "case-electronics|check_n=1"
+    "one-piece-lid|check_n=0;base=\"built-in\""
+    "one-piece-electronics|check_n=1;base=\"built-in\""
     "case-base-flat|check_n=3;base=\"flat\""
     "case-base-pvc|check_n=3;base=\"pvc\""
     "case-base-strap|check_n=3;base=\"strap\""
@@ -79,6 +85,6 @@ for p in 1/2 3/4; do
 done
 # the pictures the README shows
 mkdir -p "${HERE}/pictures"
-for f in assembly exploded assembly-flat assembly-strap end-far-flat top-open part-lid-countersunk part-lid-socket-cap; do cp "${HERE}/${OUT}/${f}.png" "${HERE}/pictures/"; done
+for f in assembly exploded assembly-flat assembly-strap assembly-built-in end-far-built-in end-far-flat top-open top-lid part-lid-countersunk part-lid-socket-cap; do cp "${HERE}/${OUT}/${f}.png" "${HERE}/pictures/"; done
 [ "$fail" = 0 ] && echo "interference checks: all clear" || echo "INTERFERENCE FOUND"
 exit $fail

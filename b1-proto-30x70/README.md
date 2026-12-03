@@ -127,17 +127,30 @@ protoboard case.
 | Part | What it does | How to print |
 |---|---|---|
 | `body` | Open box. The board sits on four tall corner posts, held by an M2 x 5 screw in each corner hole. It goes in **Node side up**: the Node is under the lid and the Timer hangs below the board | Floor down, as exported. No supports |
+| `body-strap` | The body and a strap saddle in one piece, for use without a slide-on base: a flat underside with a 16 mm groove along it and one tunnel for a 20 mm strap. It stands on the ground on the two 9 mm flats and sits on a pole in the groove. Takes the same lids. 11 mm taller than `body`. **Not printed yet** | Underside down, as exported. No supports: the groove's sides are at 45 degrees and the tunnel's roof is a 21 mm bridge |
 | `lid-countersunk` | Lid for **countersunk** M3 screws: a 3 mm plate with a cone at each of its three holes, so the heads sit flush. A tab fills the wall above the Ethernet jack | Outer face down, as exported. No supports |
 | `lid-socket-cap` | Lid for **socket cap** M3 screws: 4.8 mm tall and hollow underneath, with a pocket at each hole that the whole head goes into. Same tab | Outer face down, as exported. No supports |
 | `base-flat` | Plate for sitting on the ground. Its sides are flush with the case's | Plate down, as exported. No supports |
 | `base-pvc-half-inch`, `base-pvc-three-quarter-inch` | Snap-on pipe clip with an M3 set screw against rotation, threaded straight into the plastic | Standing on its far end, as exported. No supports |
 | `base-strap` | Saddle with one tunnel for a 20 mm strap | Standing on its far end, as exported. No supports |
 
+Both lids carry two marks on the outer face for a multicolour print: the OFT mark (its O drawn as a stopwatch), and
+a 26 x 14 mm patch to write the Node's id on. Each is cut 0.001 mm deep, which prints flush but
+gives the slicer separate faces to paint another colour. `lid_logo`, `lid_text`, `text_h`, `label` and
+`mark_d` in `case.scad` change or remove them. **Not printed yet.**
+
+![The lid's marks, shown in a second colour](pictures/top-lid.png)
+
 Print one lid, whichever suits the screws you have; the body is the same for both. Case
 91 x 35 mm (96 mm over the lid's end lug) and 39 mm tall with the countersunk lid, 40 mm with
 the socket cap lid. A base adds 3 mm underneath and nothing at the sides.
 
 ![Flat base: flush with the sides](pictures/assembly-flat.png)
+
+The one-piece body, from underneath and from the far end:
+
+![One-piece body with its strap tunnel and groove](pictures/assembly-built-in.png)
+![One-piece body, end view](pictures/end-far-built-in.png)
 
 The two lids, seen from underneath: countersunk, then socket cap.
 

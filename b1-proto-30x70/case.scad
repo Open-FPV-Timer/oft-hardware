@@ -15,6 +15,11 @@
 //               lid_style = "cap" is a 4.8 mm lid, hollow underneath, with a pocket at each
 //               hole for a socket cap head. A tab fills the wall above the Ethernet jack.
 //               Print as exported (outer face down), no supports.
+//   body-strap  the body and a strap saddle in one piece, with no slide-on base: a flat
+//               underside with a groove along it and one tunnel for a 20 mm strap. It sits
+//               on the ground on the two flats and on a pole in the groove. Takes the same
+//               lids. Print as exported (underside down), no supports: the groove's sides
+//               are at 45 degrees and the tunnel's roof is a 21 mm bridge.
 //   base-flat   plate for sitting on the ground. Its sides are flush with the case's.
 //               Print as exported (plate down), no supports.
 //   base-pvc    snap-on clip for PVC pipe (pipe = "1/2" or "3/4") with an M3 set screw
@@ -36,9 +41,9 @@
 // The slide rail, pipe clip and strap saddle come from the first protoboard case (57 x 51 mm,
 // since removed), which was printed and fitted.
 
-part = "assembly"; // [assembly, body, lid, base-flat, base-pvc, base-strap, check]
+part = "assembly"; // [assembly, body, body-strap, lid, base-flat, base-pvc, base-strap, check]
 lid_style = "countersunk"; // [countersunk, cap]  which M3 screw heads the lid is for
-base = "pvc";      // [flat, pvc, strap, none]  base shown in the assembly
+base = "pvc";      // [flat, pvc, strap, built-in, none]  base shown in the assembly; built-in = the one-piece body-strap
 pipe = "1/2";      // [1/2, 3/4]
 explode = 0;
 show_lid = true;
@@ -75,6 +80,16 @@ csk = [6.4, 1.5];        // countersunk M3: cone diameter at the top (head is 6.
 cap = [6.0, 3.2];        // socket cap M3: pocket diameter (head is 5.5), depth (head is 3.0)
 seat_t = 1.6;            // plastic under a cap head
 skin_t = 2.0;            // top skin of the hollow lid
+// marks on the lid's outer face, for a multicolour print: each is cut mark_d deep, too
+// shallow to print as a step, so the slicer sees separate faces to give another colour
+lid_logo = true;         // the OFT mark; false puts lid_text there in plain letters
+lid_text = "OFT";        // "" for none
+text_h = 13;             // letter height
+text_font = "Liberation Sans:style=Bold";
+label = [26, 14];        // patch to write the Node's id on, along and across the lid; [0, 0] for none
+label_r = 1.5;           // its corner radius
+mark_gap = 7;            // between the lettering and the patch
+mark_d = 0.001;          // depth of the marks
 
 /* [Slide rail] */
 flare = 2.0;             // dovetail: the foot widens this much towards its underside, each side
@@ -102,10 +117,14 @@ boss_t = 6.5;            // set screw boss, threaded by the screw itself: an M3 
 strap = [21, 4.2];       // tunnel for a 20 mm strap
 saddle_h = 11;
 vee = [26, 5];           // groove that sits on the pole: width, depth
+groove = [16, 5];        // one-piece body: groove width at its mouth, depth. Sides at 45 degrees so it prints underside down; a pole rests on its two edges
+web_t = 1.8;             // one-piece body: plastic between the strap tunnel and the groove
 
 /* [Hidden] */
 $fn = 72;
 e = 0.01;
+built_in = part == "body-strap" || base == "built-in";   // the body carries its own strap saddle and has no foot
+saddle_i = strap[1] + web_t + groove[1];                 // height of that saddle, under the floor
 floor_t = wall;
 timer_room = stack_h + head;         // depth below the board, where the Timer hangs
 zbt = floor_t + timer_room;          // underside of the protoboard: its Timer side
@@ -158,7 +177,8 @@ module both_sides() { children(); translate([0, board_w, 0]) mirror([0, 1, 0]) c
 // edges out to full width, then straight sides.
 module shell2d(top = ztop) {
     w = board_w;
-    polygon([[-yo + ins, 0], [-yo + ins, land], [-yo + ins + flare, dt], [-yo, dt + ch], [-yo, top],
+    if (built_in) translate([-yo, 0]) square([w + 2 * yo, top]);
+    else polygon([[-yo + ins, 0], [-yo + ins, land], [-yo + ins + flare, dt], [-yo, dt + ch], [-yo, top],
              [w + yo, top], [w + yo, dt + ch], [w + yo - ins - flare, dt], [w + yo - ins, land], [w + yo - ins, 0]]);
 }
 
@@ -219,9 +239,10 @@ module body() {
                 // further in, behind the sloped edge that meets the base's stop.
                 difference() {
                     along_x(xa + wall, board_l + fit) offset(delta = -wall) shell2d(ztop + 10);
-                    box([xa, -50, -1], [xj + dt + wall, 100, dt + 1 + wall]);
+                    if (!built_in) box([xa, -50, -1], [xj + dt + wall, 100, dt + 1 + wall]);
                 }
             }
+            if (built_in) saddle();
             intersection() {
                 union() {
                     for (p = holes) post(p);
@@ -240,14 +261,58 @@ module body() {
             box([8 + i * 7, y, dt + ch + 1.5], [10 + i * 7, y + wall + 2, dt + ch + 12.5]);
         // lid screw holes
         lid_screws(m3_tap, ztop - 14, 15);
-        // the Ethernet end's bottom edge, sloped to meet the base's stop
-        along_y(-50, board_w + 50) polygon([[xa - 1, -1], [xj + dt + 1, -1], [xa - 1, xj + dt - xa + 1]]);
-        // click recess
-        box([xd - bump_h + 0.2, yd - tongue[1] / 2 - 0.6, -e], [xd + 3.2, yd + tongue[1] / 2 + 0.6, bump_h]);
+        if (!built_in) {
+            // the Ethernet end's bottom edge, sloped to meet the base's stop
+            along_y(-50, board_w + 50) polygon([[xa - 1, -1], [xj + dt + 1, -1], [xa - 1, xj + dt - xa + 1]]);
+            // click recess
+            box([xd - bump_h + 0.2, yd - tongue[1] / 2 - 0.6, -e], [xd + 3.2, yd + tongue[1] / 2 + 0.6, bump_h]);
+        }
+    }
+}
+
+// The one-piece body's underside: a block as wide and long as the case, with a strap tunnel
+// right under the floor and a groove along the bottom. The flats either side of the groove
+// are what it stands on.
+module saddle() {
+    sx = (xa + xb) / 2 - strap[0] / 2;
+    g = groove;
+    difference() {
+        box([xa, -yo, -saddle_i], [xb, board_w + yo, e]);
+        along_x(xa - 1, xb + 1) polygon([[cy - g[0] / 2 - e, -saddle_i - e], [cy - g[0] / 2 + g[1], -saddle_i + g[1]],
+                                         [cy + g[0] / 2 - g[1], -saddle_i + g[1]], [cy + g[0] / 2 + e, -saddle_i - e]]);
+        box([sx, -yo - 1, -strap[1]], [sx + strap[0], board_w + yo + 1, 0]);
     }
 }
 
 // ---------------------------------------------------------------- lid
+
+// The OFT mark, in the units of oft/site/logo.svg with y turned upwards: 176 wide from
+// x = 10, capitals from y = 10 to 70. The O is a stopwatch: a ring with a gap, a crown on
+// top, and a hand from the hub that stops level with the inside of the ring.
+module logo2d() {
+    difference() {
+        translate([40, 40]) difference() { circle(r = 30, $fn = 96); circle(r = 18, $fn = 96); }
+        translate([40, 40]) polygon([[0, 0], for (a = [8 : 8 : 72]) 50 * [cos(a), sin(a)]]);
+    }
+    translate([33, 69]) square([14, 10]);
+    hull() { translate([40, 40]) circle(d = 8, $fn = 32); translate([56.9, 54.1]) circle(d = 8, $fn = 32); }
+    translate([40, 40]) circle(r = 7, $fn = 48);
+    translate([86, 10]) square([12, 60]); translate([86, 58]) square([40, 12]); translate([86, 34]) square([32, 12]);
+    translate([136, 58]) square([50, 12]); translate([155, 10]) square([12, 60]);
+}
+
+// The lettering and the write-on patch, as seen from above the lid: read with the Ethernet
+// end on the left. Together they are centred between the lid's screws.
+module lid_marks2d() {
+    s = text_h / 60;                             // the mark's capitals are 60 units tall
+    tw = lid_logo ? 176 * s : len(lid_text) * text_h * 0.86;   // 0.86: about what bold capitals take
+    total = tw + (tw > 0 && label[0] > 0 ? mark_gap : 0) + label[0];
+    x0 = (boss_x + lug_xc) / 2 - total / 2;
+    if (lid_logo) translate([x0, cy]) scale(s) translate([-10, -40]) logo2d();
+    else if (tw > 0) translate([x0 + tw / 2, cy]) text(lid_text, size = text_h, font = text_font, halign = "center", valign = "center");
+    if (label[0] > 0) translate([x0 + total - label[0] + label_r, cy - label[1] / 2 + label_r])
+        offset(r = label_r) square([label[0] - 2 * label_r, label[1] - 2 * label_r]);
+}
 
 module lid() {
     jz = jack_hi + 0.4;              // the tab comes down to just above the jack
@@ -274,6 +339,7 @@ module lid() {
         // sink the heads
         if (lid_style == "cap") lid_screws(cap[0], ztop + lid_t - cap[1], cap[1] + 1);
         else lid_cones();
+        translate([0, 0, ztop + lid_t - mark_d]) linear_extrude(1) lid_marks2d();
     }
 }
 
@@ -399,6 +465,7 @@ module electronics() {
 module pipe_solid() { translate([xs0 - 40, cy, zc]) rotate([0, 90, 0]) cylinder(d = pipe_od, h = xb - xs0 + 80); }
 
 if (part == "body") body();
+else if (part == "body-strap") translate([0, 0, saddle_i]) body();
 else if (part == "lid") translate([0, 0, ztop + lid_t]) rotate([180, 0, 0]) lid();
 else if (part == "base-flat") base_rail();
 else if (part == "base-pvc") rotate([0, 90, 0]) base_pvc();
@@ -412,6 +479,8 @@ else if (part == "check") {
     color("steelblue") body();
     electronics();
     if (show_lid) translate([0, 0, explode]) color("orange", 0.85) lid();
+    // the marks are too shallow to see; show them as they would print in a second colour
+    if (show_lid) translate([0, 0, explode + ztop + lid_t]) color("white") linear_extrude(0.05) lid_marks2d();
     translate([0, 0, -explode]) color("seagreen") the_base(base);
     if (base == "pvc") color("white", 0.6) translate([0, 0, -explode]) pipe_solid();
 }
