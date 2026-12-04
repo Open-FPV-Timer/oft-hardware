@@ -339,7 +339,12 @@ module lid() {
                 box([xb - 1, cy - lug_d / 2, ztop], [xb, cy + lug_d / 2, ztop + lid_t]);
             }
             // ribs that locate the lid between the long walls
-            both_sides() for (x = [22, 48]) box([x, -fit + fit, ztop - 2], [x + 10, 1.2, ztop + e]);
+            // On the hollow lid they run up to the skin and out to the rim, or they would hang in
+            // the hollow joined to nothing.
+            both_sides() for (x = [22, 48]) {
+                box([x, 0, ztop - 2], [x + 10, 1.2, ztop + (lid_style == "cap" ? lid_t - skin_t : 0) + e]);
+                if (lid_style == "cap") box([x, -fit - e, ztop], [x + 10, 1.2, ztop + lid_t - skin_t + e]);
+            }
             // wall above the Ethernet jack
             box([xa, jack_yc - jack_w / 2 - 0.4 + fit, jz], [xa + wall, jack_yc + jack_w / 2 + 0.4 - fit, ztop + e]);
         }
