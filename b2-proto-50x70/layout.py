@@ -8,7 +8,7 @@ b1-proto-30x70's drawing with eight more rows and a second Node.
 PITCH_MM = 2.54
 S = 26 / PITCH_MM                      # pixels per millimetre: 26 px between holes
 COLS, ROWS = 24, 18                    # letters A..X along the board, numbers 1..18 across it
-BOARD_L, BOARD_W = 70.0, 50.0          # assumed from the hole count; not measured
+BOARD_L, BOARD_W = 70.0, 50.0
 MX, MY = (BOARD_L - (COLS - 1) * PITCH_MM) / 2, (BOARD_W - (ROWS - 1) * PITCH_MM) / 2
 OX, OY = 300, 70                       # pixel position of the board's top-left corner
 
@@ -22,7 +22,7 @@ TIMER_L, TIMER_W, TIMER_USB_END = 63.0, 21.0, 1.35   # PCB size; last pin to the
 # Nodes (Seeed XIAO ESP32-C5), underneath: 7 pins a row, R to X, USB-C at the X end. Both
 # face the same way: (name, the D7..5V row, the D6..D0 row).
 C5_FIRST = 17                          # column index of R
-NODES = [("Node 1", 8, 2), ("Node 2", 17, 11)]
+NODES = [("Node 1", 7, 1), ("Node 2", 18, 12)]   # the outermost rows: Ryan, 2026-12-05
 C5_ROW_A = ["D7", "D8", "D9", "D10", "3V3", "GND", "5V"]
 C5_ROW_B = ["D6", "D5", "D4", "D3", "D2", "D1", "D0"]
 C5_L, C5_W = 21.0, 17.8

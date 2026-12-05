@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-label="Wiring of the two-Node Timer: five wires from the Timer to each Node">
+<rect width="1120" height="500" fill="#ffffff"/>
+<rect x="40" y="70" width="210" height="380" rx="10" fill="#f1f3f4" stroke="#3b4350" stroke-width="1.8"/>
+<rect x="440" y="70" width="240" height="380" rx="10" fill="#e9f0f8" stroke="#2f6fb3" stroke-width="1.8"/>
+<rect x="870" y="70" width="210" height="380" rx="10" fill="#f1f3f4" stroke="#3b4350" stroke-width="1.8"/>
+<text x="145.0" y="100.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1d2327" text-anchor="middle">Node 1</text>
+<text x="145.0" y="118.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">XIAO ESP32-C5, rows 1 and 7</text>
+<text x="560.0" y="100.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1d2327" text-anchor="middle">Timer</text>
+<text x="560.0" y="118.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">RP2350-POE-ETH, rows 6 and 13</text>
+<text x="975.0" y="100.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#1d2327" text-anchor="middle">Node 2</text>
+<text x="975.0" y="118.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">XIAO ESP32-C5, rows 12 and 18</text>
+<text x="454.0" y="436.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">UART1</text>
+<text x="666.0" y="436.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">UART0</text>
+<line x1="250" y1="150" x2="440" y2="150" stroke="#d1343f" stroke-width="5" stroke-linecap="round"/>
+<circle cx="250" cy="150" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="440" cy="150" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<polygon points="336.0,150 352.0,142 352.0,158" fill="#d1343f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="345.0" y="136.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">5 V</text>
+<text x="345.0" y="172.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through P5</text>
+<text x="454.0" y="148.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">VSYS</text>
+<text x="454.0" y="164.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole P6</text>
+<text x="236.0" y="148.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">5V</text>
+<text x="236.0" y="164.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole X7</text>
+<line x1="250" y1="214" x2="440" y2="214" stroke="#30363a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="250" cy="214" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="440" cy="214" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<text x="345.0" y="200.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">Ground</text>
+<text x="345.0" y="236.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through O5</text>
+<text x="454.0" y="212.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">GND</text>
+<text x="454.0" y="228.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole O6</text>
+<text x="236.0" y="212.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">GND</text>
+<text x="236.0" y="228.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole W7</text>
+<line x1="250" y1="278" x2="440" y2="278" stroke="#d9790b" stroke-width="5" stroke-linecap="round"/>
+<circle cx="250" cy="278" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="440" cy="278" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<polygon points="336.0,278 352.0,270 352.0,286" fill="#d9790b" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="345.0" y="264.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">Timer TX to Node RX</text>
+<text x="345.0" y="300.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through L14</text>
+<text x="454.0" y="276.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">GP4</text>
+<text x="454.0" y="292.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole L13</text>
+<text x="236.0" y="276.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">D7</text>
+<text x="236.0" y="292.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole R7</text>
+<line x1="250" y1="342" x2="440" y2="342" stroke="#1b9654" stroke-width="5" stroke-linecap="round"/>
+<circle cx="250" cy="342" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="440" cy="342" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<polygon points="354.0,342 338.0,334 338.0,350" fill="#1b9654" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="345.0" y="328.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">Node TX to Timer RX</text>
+<text x="345.0" y="364.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through K14</text>
+<text x="454.0" y="340.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">GP5</text>
+<text x="454.0" y="356.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole K13</text>
+<text x="236.0" y="340.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">D6</text>
+<text x="236.0" y="356.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole R1</text>
+<line x1="250" y1="406" x2="440" y2="406" stroke="#8a4fe0" stroke-width="5" stroke-linecap="round"/>
+<circle cx="250" cy="406" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="440" cy="406" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<polygon points="336.0,406 352.0,398 352.0,414" fill="#8a4fe0" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="345.0" y="392.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">SYNC</text>
+<text x="345.0" y="428.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through I14</text>
+<text x="454.0" y="404.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">GP6</text>
+<text x="454.0" y="420.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole I13</text>
+<text x="236.0" y="404.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">D8</text>
+<text x="236.0" y="420.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole S7</text>
+<line x1="680" y1="150" x2="870" y2="150" stroke="#d1343f" stroke-width="5" stroke-linecap="round"/>
+<circle cx="680" cy="150" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="870" cy="150" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<polygon points="784.0,150 768.0,142 768.0,158" fill="#d1343f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="775.0" y="136.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">5 V</text>
+<text x="775.0" y="172.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through P4</text>
+<text x="666.0" y="148.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">VSYS</text>
+<text x="666.0" y="164.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole P6</text>
+<text x="884.0" y="148.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">5V</text>
+<text x="884.0" y="164.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole X18</text>
+<line x1="680" y1="214" x2="870" y2="214" stroke="#30363a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="680" cy="214" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="870" cy="214" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<text x="775.0" y="200.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">Ground</text>
+<text x="775.0" y="236.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through O14</text>
+<text x="666.0" y="212.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">GND</text>
+<text x="666.0" y="228.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole O13</text>
+<text x="884.0" y="212.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">GND</text>
+<text x="884.0" y="228.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole W18</text>
+<line x1="680" y1="278" x2="870" y2="278" stroke="#d9790b" stroke-width="5" stroke-linecap="round"/>
+<circle cx="680" cy="278" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="870" cy="278" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<polygon points="784.0,278 768.0,270 768.0,286" fill="#d9790b" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="775.0" y="264.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">Timer TX to Node RX</text>
+<text x="775.0" y="300.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through Q14</text>
+<text x="666.0" y="276.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">GP0</text>
+<text x="666.0" y="292.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole Q13</text>
+<text x="884.0" y="276.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">D7</text>
+<text x="884.0" y="292.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole R18</text>
+<line x1="680" y1="342" x2="870" y2="342" stroke="#1b9654" stroke-width="5" stroke-linecap="round"/>
+<circle cx="680" cy="342" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="870" cy="342" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<polygon points="766.0,342 782.0,334 782.0,350" fill="#1b9654" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="775.0" y="328.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">Node TX to Timer RX</text>
+<text x="775.0" y="364.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through P14</text>
+<text x="666.0" y="340.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">GP1</text>
+<text x="666.0" y="356.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole P13</text>
+<text x="884.0" y="340.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">D6</text>
+<text x="884.0" y="356.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole R12</text>
+<line x1="680" y1="406" x2="870" y2="406" stroke="#8a4fe0" stroke-width="5" stroke-linecap="round"/>
+<circle cx="680" cy="406" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<circle cx="870" cy="406" r="6" fill="#c49a2e" stroke="#1d2327" stroke-width="1.2"/>
+<polygon points="784.0,406 768.0,398 768.0,414" fill="#8a4fe0" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="775.0" y="392.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d2327" text-anchor="middle">SYNC</text>
+<text x="775.0" y="428.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="middle">down through I15</text>
+<text x="666.0" y="404.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="end">GP6</text>
+<text x="666.0" y="420.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="end">hole I13</text>
+<text x="884.0" y="404.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1d2327" text-anchor="start">D8</text>
+<text x="884.0" y="420.0" font-family="'IBM Plex Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="11" font-weight="normal" fill="#647079" text-anchor="start">hole S18</text>
+<text x="560.0" y="484.0" font-family="'IBM Plex Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#647079" text-anchor="middle">VSYS and GP6 are one pin each, feeding both Nodes. The other eight wires have a pin of their own.</text>
+</svg>
